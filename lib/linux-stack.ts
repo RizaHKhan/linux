@@ -1,16 +1,14 @@
-import * as cdk from 'aws-cdk-lib/core';
-import { Construct } from 'constructs';
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
+import { Stack, StackProps } from "aws-cdk-lib/core";
+import { Construct } from "constructs";
+import { Networking, Compute } from "./constructs";
 
-export class LinuxStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+export class LinuxStack extends Stack {
+  constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
-    // The code that defines your stack goes here
+    const name = "SessionManagerApp";
 
-    // example resource
-    // const queue = new sqs.Queue(this, 'LinuxQueue', {
-    //   visibilityTimeout: cdk.Duration.seconds(300)
-    // });
+    const { vpc, securityGroup } = Networking(this, name);
+    Compute(this, name, { vpc, securityGroup });
   }
 }
