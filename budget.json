@@ -1,0 +1,9 @@
+{
+  "BudgetName": "NoSpend",
+  "BudgetLimit": {
+    "Amount": "0.01",
+    "Unit": "USD"
+  },
+  "TimeUnit": "MONTHLY",
+  "BudgetType": "COST"
+}
